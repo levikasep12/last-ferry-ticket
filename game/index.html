@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Ferry Ticket — a point-and-click mystery</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="frame">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark">⚓</span>
+      <div>
+        <h1>The Last Ferry Ticket</h1>
+        <p id="tagline">A point-and-click mystery in four scenes</p>
+      </div>
+    </div>
+    <div id="hud">
+      <div class="hud-box"><span class="hud-label">Clues</span><span id="hud-clues">0 / 6</span></div>
+      <div class="hud-box"><span class="hud-label">Score</span><span id="hud-score">0</span></div>
+      <div class="hud-box"><span class="hud-label">Scene</span><span id="hud-scene">Harbor Office</span></div>
+      <button id="btn-journal" class="hud-btn" type="button">Journal</button>
+      <button id="btn-hint" class="hud-btn" type="button">Hint</button>
+      <button id="btn-sound" class="hud-btn" type="button">Sound: on</button>
+    </div>
+  </header>
+
+  <div id="objective-bar">
+    <span id="objective-label">Objective</span>
+    <span id="objective-text">Find a way to open the ferry gate before dawn.</span>
+  </div>
+
+  <main id="stage-wrap">
+    <canvas id="stage" width="960" height="540" aria-label="Game scene"></canvas>
+    <div id="hotspot-label" hidden></div>
+    <div id="verb-menu" hidden></div>
+    <div id="toast" hidden></div>
+
+    <section id="dialogue" hidden>
+      <div id="dialogue-who">Ferryman Bram</div>
+      <p id="dialogue-text"></p>
+      <div id="dialogue-choices"></div>
+    </section>
+
+    <section id="keypad" hidden>
+      <h2>Drawer lock</h2>
+      <p>The brass dials want a three-digit code. The logbook may know it.</p>
+      <div id="keypad-display">· · ·</div>
+      <div id="keypad-keys"></div>
+      <div class="overlay-actions">
+        <button id="keypad-clear" type="button">Clear</button>
+        <button id="keypad-close" type="button">Step back</button>
+      </div>
+    </section>
+
+    <section id="flags" hidden>
+      <h2>Signal flags</h2>
+      <p>Hoist three flags in the order the tide chart gives. Click a flag to cycle its colour.</p>
+      <div id="flag-row"></div>
+      <div class="overlay-actions">
+        <button id="flags-hoist" type="button">Hoist the flags</button>
+        <button id="flags-close" type="button">Step back</button>
+      </div>
+    </section>
+
+    <section id="journal" hidden>
+      <h2>Clerk's journal</h2>
+      <ul id="journal-list"></ul>
+      <div class="overlay-actions">
+        <button id="journal-close" type="button">Close journal</button>
+      </div>
+    </section>
+
+    <section id="win" hidden>
+      <h2>The ferry sails</h2>
+      <p id="win-text"></p>
+      <div id="win-stats"></div>
+      <div class="overlay-actions">
+        <button id="win-again" type="button">Play again</button>
+      </div>
+    </section>
+
+    <section id="intro">
+      <h2>The Last Ferry Ticket</h2>
+      <p>Dawn is coming and the night ferry cannot sail: the gate crank is missing its handle, the signal flags are down, and one passenger's ticket has vanished into the harbor dark. You are the night clerk. Click to explore, talk, take and combine — open the gate and ring the departure bell.</p>
+      <ul class="intro-list">
+        <li><strong>Click</strong> a glowing spot to look, take, use or talk.</li>
+        <li><strong>Click an inventory item</strong>, then a spot or another item, to use or combine it.</li>
+        <li><strong>Journal</strong> keeps every clue. <strong>Hint</strong> helps, for a small score cost.</li>
+      </ul>
+      <div class="overlay-actions">
+        <button id="intro-start" type="button">Begin the night shift</button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="bottombar">
+    <div id="narration" aria-live="polite">The office clock ticks. Somewhere outside, water slaps the piles.</div>
+    <div id="inventory-wrap">
+      <span id="inventory-label">Inventory</span>
+      <div id="inventory"></div>
+    </div>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
